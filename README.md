@@ -263,16 +263,16 @@ Update-Kanal vorbereitet; ab 1.0.3 werden reguläre Updates über diese Adresse
 veröffentlicht. Der Plugin-Ordner `mgd-ai-image-labels`, die Metaschlüssel und
 alle Kennzeichnungswerte bleiben unverändert.
 
-### Updates ab Version 2.3.0
+### Updates ab Version 1.1.0
 
-Ab Version 2.3.0 kommen Updates von **theme.michael-gahn.de**:
+Ab Version 1.1.0 kommen Updates von **theme.michael-gahn.de**:
 
 1. WordPress fragt dort nach, ob es eine neue Version gibt.
 2. Gibt es eine, steht sie wie bei jedem Plugin unter **Dashboard → Aktualisierungen**.
 3. Die ZIP-Datei kommt aus dem GitHub-Release dieses Repositorys.
 4. Vor der Installation prüft das Plugin Größe und SHA-256-Prüfsumme. Stimmt etwas nicht, wird nichts installiert.
 
-### MGD Tools (ab Version 2.3.0)
+### MGD Tools (ab Version 2.1.3)
 
 Im Menü **MGD Tools** siehst du alle MGD-Plugins an einem Ort. Dort kannst du dieses Plugin **aktivieren und deaktivieren** und siehst, ob eine **Lizenz** nötig ist (Free oder Pro) und ob sie gültig ist.
 
