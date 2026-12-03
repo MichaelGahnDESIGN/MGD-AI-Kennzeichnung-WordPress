@@ -61,10 +61,7 @@ final class MGD_AI_Image_Labels_Admin_Page {
 		}
 
 		?>
-		<div class="wrap mgd-ail-admin-shell">
-			<h1>MGD AI Kennzeichnung WordPress</h1>
-			<p class="mgd-ail-admin-intro">Transparente Kennzeichnungen für KI-bezogene Bilder – lokal, barrierearm und passend für WordPress sowie Divi. Status, Position und Glas-Variante bleiben weiterhin pro Bild in der Mediathek steuerbar.</p>
-
+		<div class="mgd-ail-admin-shell">
 			<nav class="nav-tab-wrapper" aria-label="Plugin-Bereiche">
 				<?php foreach ( $tabs as $tab_slug => $tab_title ) : ?>
 					<a class="nav-tab <?php echo $tab_slug === $active_tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( self::get_tab_url( $tab_slug ) ); ?>">
