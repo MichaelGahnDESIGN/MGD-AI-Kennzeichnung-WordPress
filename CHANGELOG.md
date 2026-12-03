@@ -1,6 +1,6 @@
 # Änderungsprotokoll
 
-## [2.5.2] - noch nicht veröffentlicht
+## [2.5.2] - 2026-12-03
 
 - Farben nur noch in Schwarz, Weiß und Rot.
 - Einstellungsseite im einheitlichen MGD-Seitenrahmen.
