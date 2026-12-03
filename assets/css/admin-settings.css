@@ -12,7 +12,7 @@
 .mgd-ail-admin-intro {
 	max-width: 780px;
 	margin: 12px 0 24px;
-	color: #565656;
+	color: var(--mgd-ui-text-muted, #50575e);
 	font-size: 15px;
 	line-height: 1.65;
 }
@@ -28,9 +28,10 @@
 	box-sizing: border-box;
 	margin: 0 0 20px;
 	padding: 24px;
-	border: 1px solid #dcdcde;
+	border: 1px solid var(--mgd-ui-border, #dcdcde);
 	border-radius: 14px;
-	background: #fff;
+	background: var(--mgd-ui-surface, #fff);
+	color: var(--mgd-ui-text, #3c434a);
 	box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
 }
 
@@ -60,9 +61,11 @@
 	color: #f6f7f7;
 }
 
-.mgd-ail-preview-card h2,
-.mgd-ail-preview-card p {
-	color: inherit;
+/* Vorschaukasten ist immer dunkel */
+.mgd-ail-admin-shell .mgd-ail-preview-card h2,
+.mgd-ail-admin-shell .mgd-ail-preview-card h3,
+.mgd-ail-admin-shell .mgd-ail-preview-card p {
+	color: #f6f7f7;
 }
 
 .mgd-ail-preview-canvas {
@@ -146,9 +149,10 @@
 
 .mgd-ail-documentation-step {
 	padding: 18px;
-	border: 1px solid #dcdcde;
+	border: 1px solid var(--mgd-ui-border, #dcdcde);
 	border-radius: 12px;
-	background: #f6f7f7;
+	background: var(--mgd-ui-bg, #f6f7f7);
+	color: var(--mgd-ui-text, #3c434a);
 }
 
 .mgd-ail-documentation-step strong {
@@ -174,6 +178,49 @@
 	}
 }
 
-/* Produkticon auch im Einstellungskopf. */
-.mgd-ail-admin-shell > h1 { display:flex; align-items:center; gap:14px; }
-.mgd-ail-admin-shell > h1::before { content:""; width:48px; height:48px; flex:0 0 48px; background:url("../branding/icon-256x256.png") center/contain no-repeat; }
+/* Texte + Tabellen hell/dunkel */
+.mgd-ail-admin-shell .mgd-ail-admin-card:not(.mgd-ail-preview-card) :is(h2, h3, h4, p, li, th, td, label, strong, legend, .description),
+.mgd-ail-admin-shell .mgd-ail-admin-section :is(h2, h3, h4, p, li, th, td, label, strong, legend, .description) {
+	color: var(--mgd-ui-text, #3c434a);
+}
+
+.mgd-ail-admin-shell .widefat,
+.mgd-ail-admin-shell .widefat :is(tr, th, td) {
+	background: var(--mgd-ui-surface, #fff);
+	border-color: var(--mgd-ui-border, #dcdcde);
+}
+
+.mgd-ail-admin-shell :is(input.code, code) {
+	background: var(--mgd-ui-bg, #fff);
+	color: var(--mgd-ui-text, #3c434a);
+}
+
+/* Reiter selbst gefaerbt */
+.mgd-ail-admin-shell .nav-tab-wrapper {
+	border-bottom-color: var(--mgd-ui-border-strong, #8a8a8a);
+}
+
+.mgd-ail-admin-shell .nav-tab {
+	background: var(--mgd-ui-surface, #f6f7f7);
+	border-color: var(--mgd-ui-border, #dcdcde);
+	color: var(--mgd-ui-text, #3c434a) !important; /* sonst Link-Rot vom Rahmen */
+}
+
+.mgd-ail-admin-shell .nav-tab:is(:hover, :focus) {
+	background: var(--mgd-ui-surface-2, #f0f0f1);
+	color: var(--mgd-ui-text, #1d2327) !important;
+}
+
+.mgd-ail-admin-shell .nav-tab-active,
+.mgd-ail-admin-shell .nav-tab-active:is(:hover, :focus) {
+	background: var(--mgd-ui-bg, #fff);
+	border-bottom: 3px solid var(--mgd-ui-accent, #b3121f);
+	color: var(--mgd-ui-text, #1d2327) !important;
+}
+
+/* Links in den Karten, auch dunkel lesbar */
+.mgd-ail-admin-shell .mgd-ail-admin-card a:not(.button):not([class*="btn"]),
+.mgd-ail-admin-shell .mgd-ail-admin-section a:not(.button):not([class*="btn"]) {
+	color: var(--mgd-ui-accent-text, #b3121f) !important;
+	text-decoration: underline;
+}
