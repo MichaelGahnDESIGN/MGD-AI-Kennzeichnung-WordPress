@@ -1,6 +1,6 @@
 {
   "runtime": ".",
   "main": "mgd-ai-image-labels.php",
-  "version": "2.1.3",
+  "version": "2.5.1",
   "slug": "mgd-ai-image-labels"
 }

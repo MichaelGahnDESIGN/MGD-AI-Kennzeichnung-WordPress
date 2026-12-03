@@ -84,7 +84,7 @@
 /* Sicherer Fallback: Auch Browser ohne Glas-Unschärfe zeigen klaren Text. */
 .mgd-ail-theme-auto,
 .mgd-ail-theme-dark {
-	background: rgba(20, 23, 29, 0.92);
+	background: rgba(23, 23, 23, 0.92);
 	border-color: rgba(255, 255, 255, 0.72);
 	color: #ffffff;
 }
@@ -113,7 +113,7 @@
 @supports ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
 	.mgd-ail-theme-auto,
 	.mgd-ail-theme-dark {
-		background: rgba(20, 23, 29, 0.76);
+		background: rgba(23, 23, 23, 0.76);
 		-webkit-backdrop-filter: blur(var(--mgd-ail-blur, 10px)) saturate(130%);
 		backdrop-filter: blur(var(--mgd-ail-blur, 10px)) saturate(130%);
 	}

@@ -12,7 +12,7 @@
 .mgd-ail-admin-intro {
 	max-width: 780px;
 	margin: 12px 0 24px;
-	color: #50575e;
+	color: #565656;
 	font-size: 15px;
 	line-height: 1.65;
 }
@@ -56,7 +56,7 @@
 	position: sticky;
 	top: 42px;
 	overflow: hidden;
-	background: linear-gradient(145deg, #171c27, #39445e);
+	background: linear-gradient(145deg, #1c1c1c, #444444);
 	color: #f6f7f7;
 }
 
@@ -72,8 +72,8 @@
 	border: 1px solid rgba(255, 255, 255, .22);
 	border-radius: 12px;
 	background:
-		radial-gradient(circle at 78% 20%, rgba(96, 165, 250, .45), transparent 30%),
-		linear-gradient(140deg, #252d3d, #10131b 72%);
+		radial-gradient(circle at 78% 20%, rgba(240, 120, 128, .45), transparent 30%),
+		linear-gradient(140deg, #2c2c2c, #131313 72%);
 	overflow: hidden;
 }
 
@@ -114,7 +114,7 @@
 
 .mgd-ail-preview-canvas .mgd-ail-theme-auto,
 .mgd-ail-preview-canvas .mgd-ail-theme-dark {
-	background: rgba(20, 23, 29, .76);
+	background: rgba(23, 23, 23, .76);
 	border-color: rgba(255, 255, 255, .72);
 	color: #fff;
 	-webkit-backdrop-filter: blur(var(--mgd-ail-blur, 10px)) saturate(130%);
