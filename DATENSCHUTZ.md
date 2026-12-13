@@ -1,0 +1,78 @@
+# Datenschutz: MGD AI Kennzeichnung für WordPress
+
+**Entwurf, bitte anwaltlich prüfen lassen.**
+
+Stand: Code vom 13.12.2026 (eingebauter MGD-Baukasten 1.26.1).
+Hier steht nur, was im Programmcode zu sehen ist. Was die Server der Gegenseite mit den Daten machen, ist nicht geprüft.
+
+Es gibt schon Hinweise in der [README, Abschnitt "Sicherheit und Datenschutz"](README.md#sicherheit-und-datenschutz) und im Wiki. Die README nennt als Verbindung nur die Meldung der Installation. Der Code baut zusätzlich die Verbindungen aus Abschnitt 4 auf (Liste weiterer Plugins, Konto). Diese Datei ergänzt das.
+
+## 1. Kurz gesagt
+
+- Das Plugin markiert Bilder, die mit Künstlicher Intelligenz erstellt oder bearbeitet wurden. Besucherdaten speichert oder versendet es nicht.
+- Keine Bilder werden an fremde Dienste geschickt.
+- Verwaltung: Der eingebaute Baukasten verbindet sich mit `theme.michael-gahn.de`. Die Meldung der Installation ist **von Anfang an eingeschaltet**.
+
+## 2. Website-Besucher
+
+Die Kennzeichnung wird von deinem eigenen Server ausgeliefert. Das Plugin lädt dafür nichts von fremden Servern, setzt keine Cookies und nutzt keinen Browser-Speicher.
+
+## 3. Was gespeichert wird
+
+| Ort | Inhalt | Beim Löschen des Plugins |
+|---|---|---|
+| Bild-Felder (Post-Meta) `_mgd_ail_status`, `_mgd_ail_position`, `_mgd_ail_theme` | Kennzeichnung je Bild | bleibt stehen |
+| Option `mgd_ail_display_options` | Darstellungs-Einstellungen | bleibt stehen |
+| Option `mgd_ail_ai_philosophy`, Seiten-Feld `_mgd_ail_ai_philosophy_page` | dein Text zum Umgang mit KI und die dazu angelegte Seite | bleibt stehen |
+
+Die Seiten "Impressum", "Support" und die Dokumentation in der Verwaltung enthalten Links zu `michael-gahn.de` und `github.com`. Sie werden nur auf Klick geöffnet.
+
+## 4. Eingebauter MGD-Baukasten (gilt für die Verwaltung)
+
+### 4.1 Verbindungen
+
+Bei jeder Verbindung sieht die Gegenseite technisch die IP-Adresse deines Webservers.
+
+| Wann | Ziel | Was wird gesendet |
+|---|---|---|
+| Meldung der Installation und Update-Prüfung. Eingeschaltet, solange du sie nicht abschaltest. Höchstens einmal am Tag im Verwaltungsbereich, außerdem bei der Update-Suche | `https://theme.michael-gahn.de/api/v1/updates/mgd-ai-kennzeichnung-wordpress.json` | zufällige Installations-ID, Plattform (`wordpress`), Domain der Website, Plugin-Version, nach der ersten Meldung ein Installations-Schlüssel, Kennung `MGDInstallClient` |
+| Update-Prüfung bei abgeschalteter Meldung oder bei Ausfall | `https://theme.michael-gahn.de/plugin-updates/mgd-ai-kennzeichnung-wordpress.json` | keine Angaben zur Website, nur die Kennung des Programms |
+| Meldung abschalten oder Plugin löschen | `https://theme.michael-gahn.de/api/v1/installs` | Löschauftrag mit Produktname, Installations-ID und Schlüssel |
+| Update installieren | `github.com` (Release-Datei, ggf. Weiterleitung zum GitHub-Dateiserver) | Standard-Kennung von WordPress (enthält üblicherweise WordPress-Version und Adresse der Website) |
+| Liste "Weitere Plugins" (MGD Tools, Zwischenspeicher 15 Minuten) | `https://theme.michael-gahn.de/api/v1/recommendations/wordpress.json` | keine Angaben zur Website, nur Kennung `MGDKit` mit Plattform |
+| Bilder zur Liste | `https://theme.michael-gahn.de/uploads/catalog/` | Dein Server holt die Bilder und speichert Kopien. Der Browser lädt nur diese Kopien. Standard-Kennung von WordPress |
+| Klick auf "Installieren" in der Liste | `https://theme.michael-gahn.de/api/v1/updates/<produkt>.json`, danach `github.com` | Standard-Kennung von WordPress |
+| Konto-Status. Nur wenn schon ein Installations-Schlüssel da ist, beim Öffnen von MGD Tools bzw. der Update-Seite | `https://theme.michael-gahn.de/api/connect/status` | Produktname, Installations-ID, Schlüssel |
+| Konto verbinden oder trennen (nur auf Klick) | `https://theme.michael-gahn.de/api/connect/...`, danach öffnet sich `theme.michael-gahn.de/app/verbinden` im Browser | Produktname, Installations-ID, Schlüssel, Einmal-Code. Zum Nachweis der Domain ruft die Gegenseite kurz deine Website auf |
+
+Die Meldung schaltest du unter MGD Tools mit dem Schalter "Installation bei Michael Gahn DESIGN melden" ab.
+Laut Kommentar im Code werden Einträge auf dem Server nach 12 Monaten ohne Meldung gelöscht (nicht geprüft).
+
+### 4.2 Speicherung in deiner WordPress-Datenbank
+
+| Ort | Inhalt | Beim Löschen des Plugins |
+|---|---|---|
+| `mgd_install_mgd_ai_kennzeichnung_wordpress` | Schalter, Installations-ID, Schlüssel, Zeit der letzten Meldung | wird gelöscht |
+| `mgd_kit_upd_ok_...`, `mgd_kit_upd_fail_...`, `mgd_kit_ver_...`, `mgd_kit_cleanup_...`, `mgd_kit_rec_...` | Zeitpunkte, Versionsstand, Zwischenspeicher der Plugin-Liste | wird gelöscht |
+| kurzlebige Zwischenspeicher (Transients) | Update-Daten, Hinweise, Konto-Status (10 Minuten), Prüfwort (5 Minuten) | laufen von selbst ab |
+| `mgd_kit_config_snaps_mgd_ai_kennzeichnung_wordpress` | Sicherungsstände der Einstellungen | bleibt stehen |
+| `mgd_tools_accent`, `mgd_tools_colors`, `mgd_tools_license`, `mgd_tools_moved_seen` | gemeinsame Einstellungen aller MGD-Plugins | bleibt stehen |
+| Benutzer-Felder `mgd_tools_colors_recent`, `mgd_tools_notice_hidden` | zuletzt benutzte Farben, Zeitpunkt "Hinweis ausgeblendet" | bleibt stehen |
+| Ordner `uploads/mgd-kit-catalog` | Kopien der Katalog-Bilder | bleibt stehen (alte Bilder werden nach 14 Tagen aufgeräumt) |
+
+## 5. Cookies und Browser-Speicher
+
+- Website-Besucher: keine.
+- Nur im Verwaltungsbereich: `localStorage` mit dem Eintrag `mgd-mode` (helle oder dunkle Ansicht), als Ersatz auch `mgd-color` (Farbwahl).
+
+## 6. Nicht geprüft
+
+- Speicherdauer und Verwendung der Daten auf `theme.michael-gahn.de` und bei GitHub.
+- Ob ein Vertrag zur Auftragsverarbeitung nötig ist.
+- Im Ordner `includes/plugin-catalog` liegt älterer Code mit weiteren Verbindungen (unter anderem zu `api.github.com`). Er wird nach dem gefundenen Stand nicht mehr geladen.
+
+## 7. Textbaustein für deine Datenschutzerklärung
+
+> **Kennzeichnung von KI-Bildern**
+> Verantwortlich: [Name und Anschrift]
+> Wir kennzeichnen Bilder, die mit Künstlicher Intelligenz erstellt oder bearbeitet wurden. Die dafür eingesetzte Erweiterung läuft auf unserem eigenen Server. Sie setzt keine Cookies und verarbeitet dafür keine personenbezogenen Daten unserer Besucher. Es werden keine Inhalte von Dritten nachgeladen.
