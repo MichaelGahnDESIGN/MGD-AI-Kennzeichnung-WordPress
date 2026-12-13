@@ -3,7 +3,7 @@
 ## [2.5.7] - 2026-12-13
 
 - Neu: Unter MGD Tools gibt es jetzt die Seite "Konfiguration". Du kannst deine Einstellungen zur Darstellung der Kennzeichnung als Datei sichern und wieder einspielen. Vor dem Einspielen siehst du, was sich ändert, und kannst jede Änderung einzeln annehmen. Der alte Stand wird als Snapshot (Sicherungskopie) gespeichert, die letzten 10. Lizenzschlüssel und Zugangsdaten sind nie in der Datei. Der Text zur AI-Philosophie ist auch nicht drin.
-- Neuer Baukasten 1.26.0.
+- Neuer Baukasten 1.26.1.
 
 ## [2.5.6] - 2026-12-13
 
