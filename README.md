@@ -21,6 +21,10 @@ Es ergänzt die WordPress-Mediathek um eine Auswahl pro Bild und gibt ein dezent
 
 > **Hinweis:** Die Entscheidung, ob und wie Inhalte gekennzeichnet werden müssen, hängt vom konkreten Inhalt, Verwendungszweck und geltendem Recht ab. Dieses Plugin ist ein technisches Hilfsmittel und keine Rechtsberatung.
 
+## Neu in 2.5.7
+
+- Neue Seite **MGD Tools > Konfiguration**: Einstellungen als Datei sichern und wieder einspielen. Du siehst vorher, was sich ändert, und nimmst jede Änderung einzeln an. Mit einem Snapshot (Sicherungskopie) gehst du zurück. Lizenzschlüssel und Zugangsdaten sind nie in der Datei. Der Text zur AI-Philosophie ist auch nicht drin.
+
 ## Neu in 2.5.6
 
 - Ist der Lizenzserver nicht erreichbar, bleibt Pro jetzt 7 Tage an. Danach läuft das Plugin mit den Free-Funktionen weiter.
