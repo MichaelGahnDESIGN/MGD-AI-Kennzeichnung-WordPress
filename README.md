@@ -21,6 +21,11 @@ Es ergänzt die WordPress-Mediathek um eine Auswahl pro Bild und gibt ein dezent
 
 > **Hinweis:** Die Entscheidung, ob und wie Inhalte gekennzeichnet werden müssen, hängt vom konkreten Inhalt, Verwendungszweck und geltendem Recht ab. Dieses Plugin ist ein technisches Hilfsmittel und keine Rechtsberatung.
 
+## Neu in 2.5.8
+
+- **Wichtige Reparatur:** Version 2.5.7 hat die ganze Website mit einem kritischen Fehler blockiert. Bitte nimm 2.5.8.
+- Ist deine Website schon blockiert? 1. Öffne den Server per Dateiprogramm (FTP). 2. Gehe in den Ordner `wp-content/plugins`. 3. Benenne `mgd-ai-image-labels` um. 4. Melde dich an und installiere Version 2.5.8.
+
 ## Neu in 2.5.7
 
 - Neue Seite **MGD Tools > Konfiguration**: Einstellungen als Datei sichern und wieder einspielen. Du siehst vorher, was sich ändert, und nimmst jede Änderung einzeln an. Mit einem Snapshot (Sicherungskopie) gehst du zurück. Lizenzschlüssel und Zugangsdaten sind nie in der Datei. Der Text zur AI-Philosophie ist auch nicht drin.

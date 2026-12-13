@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [2.5.8] - 2026-12-13
+
+- Behoben: Version 2.5.7 löste auf der ganzen Website einen kritischen Fehler aus. Bitte sofort aktualisieren.
+
 ## [2.5.7] - 2026-12-13
 
 - Neu: Unter MGD Tools gibt es jetzt die Seite "Konfiguration". Du kannst deine Einstellungen zur Darstellung der Kennzeichnung als Datei sichern und wieder einspielen. Vor dem Einspielen siehst du, was sich ändert, und kannst jede Änderung einzeln annehmen. Der alte Stand wird als Snapshot (Sicherungskopie) gespeichert, die letzten 10. Lizenzschlüssel und Zugangsdaten sind nie in der Datei. Der Text zur AI-Philosophie ist auch nicht drin.
