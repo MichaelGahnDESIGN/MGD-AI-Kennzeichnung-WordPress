@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## [2.5.9] - 2026-12-16
+
+- Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [2.5.8] - 2026-12-13
 
 - Behoben: Version 2.5.7 löste auf der ganzen Website einen kritischen Fehler aus. Bitte sofort aktualisieren.
