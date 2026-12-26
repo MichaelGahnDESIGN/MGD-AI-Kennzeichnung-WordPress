@@ -32,7 +32,7 @@ $clean = static function (array $w): ?array {
 };
 // Dummy-Werte, die nie in der Datei landen dürfen
 $st = new Mem(); $st->v = array_merge($d, array('font_size' => '14', 'radius' => '8', 'theme' => 'dark', 'license_key' => 'DUMMY-LIZENZ', 'api_token' => 'DUMMY-TOKEN'));
-$r = (new ConfigService($cat, $st, null, $clean))->export('wordpress', '2.5.10');
+$r = (new ConfigService($cat, $st, null, $clean))->export('wordpress', '2.5.11');
 $json = ConfigFile::toJson($r['file']);
 foreach (array('license', 'token', 'DUMMY') as $x) { check(!str_contains($json, $x), 'nicht im Export: ' . $x); }
 

@@ -3,7 +3,7 @@
  * Plugin Name:       MGD AI Kennzeichnung
  * Plugin URI:        https://theme.michael-gahn.de/plugins/plugin-ki-kennzeichnung-wordpress
  * Description:       Kennzeichnet KI-bezogene Bilder in der Mediathek transparent und barrierefrei.
- * Version:           2.5.10
+ * Version:           2.5.11
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Michael Gahn DESIGN
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Zentrale Konstanten verhindern mehrfaches Initialisieren und erleichtern spätere Erweiterungen.
-define( 'MGD_AI_IMAGE_LABELS_VERSION', '2.5.10' );
+define( 'MGD_AI_IMAGE_LABELS_VERSION', '2.5.11' );
 define( 'MGD_AI_IMAGE_LABELS_FILE', __FILE__ );
 define( 'MGD_AI_IMAGE_LABELS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MGD_AI_IMAGE_LABELS_URL', plugin_dir_url( __FILE__ ) );
