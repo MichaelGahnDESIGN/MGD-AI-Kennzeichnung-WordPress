@@ -288,7 +288,7 @@ Ab Version 1.1.0 kommen Updates von **theme.michael-gahn.de**:
 
 1. WordPress fragt dort nach, ob es eine neue Version gibt.
 2. Gibt es eine, steht sie wie bei jedem Plugin unter **Dashboard → Aktualisierungen**.
-3. Die ZIP-Datei kommt aus dem GitHub-Release dieses Repositorys.
+3. Die ZIP-Datei kommt von theme.michael-gahn.de, ersatzweise aus dem GitHub-Release dieses Repositorys.
 4. Vor der Installation prüft das Plugin Größe und SHA-256-Prüfsumme. Stimmt etwas nicht, wird nichts installiert.
 
 ### MGD Tools (ab Version 2.1.3)
@@ -306,16 +306,16 @@ Unter **Medien → Info und Updates** siehst du:
 - die installierte Version,
 - ob es ein Update gibt,
 - „Weitere Plugins“ von Michael Gahn DESIGN,
-- den Schalter **Installation bei Michael Gahn DESIGN melden**.
+- den Schalter **Automatische Updates**.
 
-### Installation melden
+### Automatische Updates
 
-Das Plugin meldet sich einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag. Gesendet werden nur: Plugin, Version, Shopsystem, Domain und eine zufällige ID. Keine Bilder, keine Besucher- oder Kundendaten.
+Automatische Updates sind ab Werk aus. Schaltest du sie ein, meldet sich das Plugin einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag. Gesendet werden nur: Plugin, Version, Shopsystem, Domain und eine zufällige ID. Keine Bilder, keine Besucher- oder Kundendaten.
 
 So schaltest du es aus:
 
 1. Öffne **Medien → Info und Updates**.
-2. Entferne den Haken bei **Installation bei Michael Gahn DESIGN melden**.
+2. Entferne den Haken bei **Automatische Updates**.
 3. Speichern. Der Eintrag auf theme.michael-gahn.de wird gelöscht.
 
 Löschst du das Plugin in WordPress, wird der Eintrag auch gelöscht. Deine Kennzeichnungen und Einstellungen bleiben dabei in der Datenbank.
@@ -324,11 +324,11 @@ Löschst du das Plugin in WordPress, wird der Eintrag auch gelöscht. Deine Kenn
 
 - Alle Eingaben werden serverseitig auf erlaubte Werte beschränkt.
 - Änderungen erfordern die passende WordPress-Berechtigung und einen Nonce.
-- Es werden keine Bilder, Besucher- oder Analysedaten an externe Dienste übertragen. Nur die abschaltbare Meldung der Installation (Plugin, Version, Shopsystem, Domain, zufällige ID) geht an theme.michael-gahn.de.
+- Es werden keine Bilder, Besucher- oder Analysedaten an externe Dienste übertragen. Nur wenn du automatische Updates einschaltest, geht eine Meldung (Plugin, Version, Shopsystem, Domain, zufällige ID) an theme.michael-gahn.de.
 - Das Plugin speichert keine API-Schlüssel, Passwörter oder Tokens.
 - Die AI-Philosophie wird ausschließlich in der lokalen WordPress-Datenbank gespeichert; externe Links öffnen mit `noopener noreferrer`.
 - Automatische Footer-Änderungen erfolgen nur bei einer einzigen eindeutig erkannten Footer-Menüposition; sonst bleibt die Navigation unangetastet.
-- Die Update-Prüfung braucht keine Zugangsdaten und installiert nur ZIP-Dateien aus den GitHub-Releases dieses Repositorys, deren Größe und Prüfsumme stimmen.
+- Die Update-Prüfung braucht keine Zugangsdaten und installiert nur ZIP-Dateien von theme.michael-gahn.de oder aus den GitHub-Releases dieses Repositorys, deren Größe und Prüfsumme stimmen.
 - Bitte veröffentliche niemals `wp-config.php`, Backups, Logs mit personenbezogenen Daten oder Zugangsdaten im Repository.
 
 Eine Meldung von Sicherheitslücken erfolgt gemäß [SECURITY.md](SECURITY.md), nicht über ein öffentliches Issue.
